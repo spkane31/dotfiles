@@ -9,6 +9,7 @@ README.md
 .pi/agent/*
 !.pi/agent/settings.json
 !.pi/agent/mcp-adapter.json
+!.pi/agent/AGENTS.md
 .pi/context-mode/**
 
 # Obsidian: manage the main vault's .obsidian config (never the notes).
