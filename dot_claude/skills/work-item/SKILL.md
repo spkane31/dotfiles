@@ -7,6 +7,10 @@ description: Creates, updates, completes and queries work-item notes in an Obsid
 
 Keep one note per piece of work, with accurate frontmatter, so the bases in `Tasks/Views/` and any later agent can find the current state without reading chat history or daily notes. The notes are the memory of what exists and what is happening: write each one so another agent (Claude, Codex, Pi) can pick it up cold.
 
+## Harnesses
+
+The same skill files serve Claude Code (`~/.claude/skills/`), Codex (`~/.codex/skills/`, symlinked to the Claude copies) and Pi (`dot_pi/agent/settings.json` lists `~/.claude/skills`; invoke with `/skill:work-item`). Use only plain file reads, edits and shell commands so the steps work in all three. Where a harness has no question tool, ask in plain text and wait.
+
 ## Finding the vault
 
 Work from the vault that holds the item. All paths below are relative to its root, the folder that contains `Tasks/Views/`.

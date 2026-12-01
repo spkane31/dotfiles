@@ -5,7 +5,7 @@ description: Picks up a work-item note from an Obsidian vault's Tasks folder and
 
 # implement-work-item
 
-A work-item note is the shared memory for a piece of work: what it is, what done looks like, what has happened and what comes next. This skill reads that memory, does the next step in the real repo or system, and writes back what changed. The note format, status rules and file moves come from the `work-item` skill; read it first if you have not this session.
+A work-item note is the shared memory for a piece of work: what it is, what done looks like, what has happened and what comes next. This skill reads that memory, does the next step in the real repo or system, and writes back what changed. The note format, status rules and file moves come from the `work-item` skill; read it first if you have not this session. Both skills run in Claude Code, Codex and Pi (in Pi, `/skill:implement-work-item`); if the harness cannot load `work-item` by name, read `~/.claude/skills/work-item/SKILL.md` directly.
 
 ## 1. Load the item
 
