@@ -44,7 +44,7 @@ repository paths; do not copy a whole local tool directory wholesale.
 | Codex | `~/.codex/config.toml` | `dot_codex/private_config.toml` | Managed as private because Codex writes it with mode `0600`. Remove machine-specific project paths, app paths, and generated plugin/marketplace sections before committing if portability is desired. |
 | Codex | `~/.codex/rules/default.rules` | `dot_codex/rules/default.rules` | Remove rules containing personal absolute paths before committing. |
 | Codex | `~/.codex/AGENTS.md` | `dot_codex/AGENTS.md` | Optional global instructions, if you use one. |
-| Codex | `~/.codex/skills/` | `dot_codex/skills/` | Your custom skills only; do not copy `.system/`. |
+| Codex | `~/.codex/skills/` | `dot_codex/skills/` | Your custom skills only; do not copy `.system/`. To share a Claude skill with Codex, add `dot_codex/skills/symlink_<name>` containing `../../.claude/skills/<name>` (e.g. `work-item`, `implement-work-item`). Pi needs nothing extra, since `dot_pi/agent/settings.json` lists `~/.claude/skills`; a skill there is available in Pi as `/skill:<name>`. Adding a Pi-side link as well would load it twice and produce a name-collision warning. |
 
 Do **not** add authentication, history, caches, session state, databases, logs,
 or installed/bundled plugin files. In particular, exclude
