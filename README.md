@@ -71,6 +71,7 @@ chezmoi manages only the portable config under `~/.pi/agent`:
 | --- | --- | --- |
 | `~/.pi/agent/settings.json` | `dot_pi/agent/settings.json` | Theme, default provider/model, thinking levels, the installed package list, and the `skills` array bridging pi to the Claude skills below (`~/.claude/skills`) so both harnesses share one skill source. Pi reads the live Claude directory, so skills stay in sync for both tools. Claude-only frontmatter is ignored and skills with `disable-model-invocation: true` are still available via `/skill:<name>`. Contains absolute paths to local package checkouts (`~/dd/...`) — review before applying on another machine. |
 | `~/.pi/agent/mcp-adapter.json` | `dot_pi/agent/mcp-adapter.json` | MCP servers for the `pi-mcp-adapter` package. The legacy `~/.pi/agent/mcp.json` was merged into this file and removed (neither Pi core nor the adapter reads it anymore). |
+| `~/.pi/agent/AGENTS.md` | `dot_pi/agent/symlink_AGENTS.md` | Relative symlink to `~/.claude/CLAUDE.md`, so pi loads the same user instructions as Claude Code and Codex (pi reads `AGENTS.md`/`CLAUDE.md` from its agent directory). One shared instruction file for all three harnesses. |
 
 Everything else in `~/.pi` stays local: `auth.json` (credentials — never commit;
 also blocked by `.chezmoiignore` and chezmoi's secret detection), `sessions/`,
