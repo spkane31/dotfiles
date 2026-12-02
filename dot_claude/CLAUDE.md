@@ -11,27 +11,21 @@
 ## Obsidian Vault
 - My Obsidian vault lives at `~/Documents/Obsidian Vault/`.
 - Whenever I refer to "the vault", "my vault", "obsidian", or "obsidian vault", I mean that directory.
-- Never edit or delete existing notes without explicit instruction. Reading and searching them is always fine.
+- Never edit or delete existing notes without explicit instruction. Reading and searching them is always fine. One carve-out: the notes the work-item skills exist to maintain — work-item notes under `Tasks/`, the project hub notes they create, and the links they add to today's daily note — creating, updating and moving them is the skills' intended job, not a violation. The agent instruction feedback note is covered by its own rule under "Give feedback".
 
 ## Give feedback
-- If you find any of my instructions too verbose/not clear enough/have gaps/mislead you, dump your feedback in .local/aifeedback and let me know. Give clear examples so that I can improve
+- If you find any of my instructions too verbose/not clear enough/have gaps/mislead you, dump your feedback in the work vault note `~/Documents/Obsidian Vault/06_Metadata/Claude/State/Agent instruction feedback.md` (create the note if missing; the folder exists) and let me know. Give clear examples so that I can improve
 
 ## When Asked To Plan
-- Look for `.local/aitasks` directory
-- Create task folder: `/<YYYY-MM-DD>/<task-name>/`
-- Always create `plan.md` with the implementation plan
-- Don't code anything outside of the plan doc. Consult the user before executing the plan
-
-### Task Status
-Track status at the top of `plan.md`:
-```
-Status: in-progress | blocked | completed | abandoned
-```
+- Use the `plan-work-item` skill. Plans live in the Obsidian vault, in a `## Plan` section of a work-item note under `Tasks/` — never in a repo-local directory (`.local/aitasks` and friends are legacy; do not add to them)
+- Don't write any code before the plan is approved. Consult the user before executing the plan
+- Keep the plan inside the work item. Break a phase out as a sub-item only when it has its own "Done when"
 
 ### Plan Style Guide
 - Break down plans into clear sections with headings
-- Break down implementation steps into phases
+- Break down implementation steps into phases, in execution order
 - Add examples and code snippets in each implementation phase
+- Say what is deliberately out of scope, and how each phase is verified
 
 ## Code Changes
 
@@ -49,8 +43,8 @@ For proto/generated files, always use the project's Make targets (e.g., `make pr
 
 ## Workflow
 
-When asked to implement a plan, start implementing immediately. Do not spend time re-exploring or re-planning unless explicitly asked. Bias toward action over analysis.
+When asked to implement a plan, start implementing immediately. Do not spend time re-exploring or re-planning unless explicitly asked. Bias toward action over analysis. The read-first steps in the work-item skills (item, parent, blockers, live PR state) are setup for implementation, not re-planning — do them, then act.
 
 ## After Plan Completion
 
-After completing a plan, generate a list of manual review items (code, tests, architecture decisions), and write them in a markdown checklist-style format in .local/hitl-review/<date>/<plan-name>/review.md
+After completing a plan, generate a list of manual review items (code, tests, architecture decisions), and write them as a markdown checklist in the `## Manual review` section of that plan's work-item note in the vault — not in a repo-local directory

@@ -17,7 +17,7 @@ Work from the vault that holds the item. All paths below are relative to its roo
 
 1. If Sean gave a note path or vault, use it.
 2. Otherwise walk up from the current directory for a folder containing `Tasks/Views/All.base`.
-3. Otherwise check the known vaults: `~/Documents/Obsidian Vault` (work: Datadog) and `~/git/github.com/spkane31/obsidian-backup` (personal coding projects). Pick by subject; when an item name is given, search both.
+3. Otherwise check the known vaults: `~/Documents/Obsidian Vault` (work: Datadog; syncs to a Datadog remote) and `~/git/github.com/spkane31/obsidian-backup` (personal coding projects; syncs to a personal GitHub repo). Pick by subject, and never cross them — company content must not land in the personal vault. When an item name is given, search both, but reuse a match only from the vault this work belongs in: a misfiled item is flagged to Sean, not used or moved.
 4. If none fits, ask.
 
 Before writing, read the vault root's `AGENTS.md` or `CLAUDE.md` (and anything it imports) for vault-specific rules (issue trackers, Slack capture paths, daily-note location, deprecated folders). Those rules win over this skill where they conflict.
@@ -64,7 +64,9 @@ Quote every wikilink in YAML (`"[[Note]]"`). Template placeholders must stay quo
 
 ## Body
 
-The template's sections, in order: a `> [!abstract] Done when` callout with one line, `## Sub-items` (the embed below), `## Current state` (dated bullets, newest first), `## Design and decisions`, `## Log`. Write for a person reading it: lead with the current state, use plain prose, and link to evidence (PRs, meeting notes, captures) instead of pasting it. No checkbox lists, no copied chat transcripts, no notes about how the note was made.
+The template's sections, in order: a `> [!abstract] Done when` callout with one line, `## Sub-items` (the embed below), `## Plan` (on any item that has been planned; written by the `plan-work-item` skill, updated as reality diverges, and kept after completion as the record of what was planned — never added retroactively to a finished item), `## Current state` (dated bullets, newest first), `## Design and decisions`, `## Manual review` (written at handoff when the implementation is complete and waits on Sean — whether the status is `in-review` or `done`; a checklist of code, tests and architecture decisions to review by hand), `## Log`. Write for a person reading it: lead with the current state, use plain prose, and link to evidence (PRs, meeting notes, captures) instead of pasting it. No checkbox lists, no copied chat transcripts, no notes about how the note was made — the one exception is the `## Manual review` checklist, which is checkboxes by design.
+
+Never paste secrets, credentials, tokens or large chunks of proprietary source into a note — reference files, symbols, commits and links instead, quoting at most small snippets. Vault notes sync to remotes, so treat everything written in one as leaving the machine. This applies to everything the work-item skills write: items, plans, current-state bullets, review checklists.
 
 ## Sub-items
 

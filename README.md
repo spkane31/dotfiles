@@ -40,17 +40,28 @@ repository paths; do not copy a whole local tool directory wholesale.
 | --- | --- | --- | --- |
 | Claude | `~/.claude/settings.json` | `dot_claude/settings.json.tmpl` | Template with `.work` differences. `chezmoi re-add` skips templates, so edit this one by hand. Review permissions and plugin settings before committing. |
 | Claude | `~/.claude/CLAUDE.md` | `dot_claude/CLAUDE.md` | Global instructions. |
-| Claude | `~/.claude/skills/` | `dot_claude/skills/` | Your custom skills only. |
+| Claude | `~/.claude/skills/` | `dot_claude/skills/` | Your custom skills only. Disabled skills live in `dot_claude/skills-attic/` — repo-only, excluded by `.chezmoiignore`, never deployed. |
 | Codex | `~/.codex/config.toml` | `dot_codex/private_config.toml` | Work machine only (ignored elsewhere). Managed as private because Codex writes it with mode `0600`. Remove machine-specific project paths, app paths, and generated plugin/marketplace sections before committing if portability is desired. |
 | Codex | `~/.codex/rules/default.rules` | `dot_codex/rules/default.rules` | Remove rules containing personal absolute paths before committing. |
 | Codex | `~/.codex/AGENTS.md` | `dot_codex/AGENTS.md` | Optional global instructions, if you use one. |
-| Codex | `~/.codex/skills/` | `dot_codex/skills/` | Your custom skills only; do not copy `.system/`. To share a Claude skill with Codex, add `dot_codex/skills/symlink_<name>` containing `../../.claude/skills/<name>` (e.g. `work-item`, `implement-work-item`). Pi needs nothing extra, since `dot_pi/agent/settings.json` lists `~/.claude/skills`; a skill there is available in Pi as `/skill:<name>`. Adding a Pi-side link as well would load it twice and produce a name-collision warning. |
+| Codex | `~/.codex/skills/` | `dot_codex/skills/` | Your custom skills only; do not copy `.system/`. To share a Claude skill with Codex, add `dot_codex/skills/symlink_<name>` containing `../../.claude/skills/<name>` (e.g. `work-item`, `plan-work-item`, `implement-work-item` — all three are linked, since the plan/work-item skills are one workflow). Pi needs nothing extra, since `dot_pi/agent/settings.json` lists `~/.claude/skills`; a skill there is available in Pi as `/skill:<name>`. Adding a Pi-side link as well would load it twice and produce a name-collision warning. |
 
 Do **not** add authentication, history, caches, session state, databases, logs,
 or installed/bundled plugin files. In particular, exclude
 `~/.claude/.credentials.json`, `~/.claude.json`, `~/.codex/auth.json`, and
 Codex's `cache/`, `plugins/`, `.tmp/`, `sessions/`, `shell_snapshots/`, and
 `*.sqlite*` paths.
+
+### Work items and plans live in the Obsidian vault
+
+The `work-item`, `plan-work-item` and `implement-work-item` skills make the
+vault the single store for task tracking, implementation plans, decisions and
+post-implementation review checklists — all inside work-item notes under the
+vault's `Tasks/` folder. Global instructions (`dot_claude/CLAUDE.md`) point
+planning, review and instruction feedback there too; the repo-local plan
+directories from the old workflow (`.local/aitasks`, `.local/hitl-review`,
+`.local/aifeedback`) are legacy and unused. The vault notes themselves are
+never managed by this repo (see the Obsidian section below).
 
 The rest of each tool directory remains local, so runtime state such as
 sessions, history, caches, logs, and databases is not written into this
