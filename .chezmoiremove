@@ -1,5 +1,9 @@
 # Skills moved to dot_claude/skills-attic: remove the deployed copies on
 # machines that applied the pre-attic layout (see skills-attic/README.md).
+# This file has no expiry: if anything is ever installed at these paths
+# again (say, a new upstream to-prd), remove its line here first — the
+# next apply otherwise deletes it. Once every machine has applied this
+# once, these lines can go.
 .claude/skills/to-prd
 .claude/skills/to-issues
 .claude/skills/zoom-out

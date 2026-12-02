@@ -11,7 +11,7 @@
 ## Obsidian Vault
 - My Obsidian vault lives at `~/Documents/Obsidian Vault/`.
 - Whenever I refer to "the vault", "my vault", "obsidian", or "obsidian vault", I mean that directory.
-- Never edit or delete existing notes without explicit instruction. Reading and searching them is always fine. One carve-out: work-item notes under `Tasks/` and the agent instruction feedback note are maintained by the `work-item`, `plan-work-item` and `implement-work-item` skills — creating, updating and moving them is their intended job, not a violation of this rule.
+- Never edit or delete existing notes without explicit instruction. Reading and searching them is always fine. One carve-out: the notes the work-item skills exist to maintain — work-item notes under `Tasks/`, the project hub notes they create, and the links they add to today's daily note — creating, updating and moving them is the skills' intended job, not a violation. The agent instruction feedback note is covered by its own rule under "Give feedback".
 
 ## Give feedback
 - If you find any of my instructions too verbose/not clear enough/have gaps/mislead you, dump your feedback in the work vault note `~/Documents/Obsidian Vault/06_Metadata/Claude/State/Agent instruction feedback.md` (create the note if missing; the folder exists) and let me know. Give clear examples so that I can improve

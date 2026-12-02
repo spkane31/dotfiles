@@ -42,7 +42,7 @@ When you stop, for any reason, leave the note so the next agent needs nothing fr
 
 1. Add a dated Current state bullet: what changed, what was verified and how (tests run, CI state, PR state), and what is still unverified.
 2. Set `status`: `in-review` when the work waits on someone else (PR review, App Store review), `done` only when "Done when" is met (a merged PR is not a shipped release), otherwise leave it `in-progress`.
-3. Once the implementation is complete and the result waits on Sean — at this handoff, whether the status ends up `in-review` or `done` — write the `## Manual review` section: a checklist of the code, tests and architecture decisions Sean should review by hand (per the global "After Plan Completion" rule). No plan to review — leave the section out.
+3. Once the implementation is complete and the result waits on Sean — at this handoff, whether the status ends up `in-review` or `done` — write the `## Manual review` section: a checklist of the code, tests and architecture decisions Sean should review by hand (per the global "After Plan Completion" rule), whether or not the item ever had a `## Plan` section. If the item shipped nothing Sean could review by hand — no code, tests or architecture changes — leave the section out.
 4. Set `next_action` to the single next concrete step, or clear it when done. Set `last_updated`.
 5. If done or dropped, move the note to `Tasks/Completed/` as `work-item` describes.
 6. Tell Sean, in a few sentences, what changed, what's verified, and the next action, with links to the note and any PRs.

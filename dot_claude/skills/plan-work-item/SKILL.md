@@ -11,9 +11,8 @@ Runs in Claude Code, Codex and Pi (in Pi, `/skill:plan-work-item`). Use only pla
 
 ## 1. Find or create the item
 
-1. Search `Tasks/Active/` and `Tasks/Completed/` (via `work-item`'s "Finding the vault") for an existing item on this work. A plan always belongs to a work item; if none exists, create one with the `work-item` skill first, with a "Done when" line. Its status stays `todo` or `backlog` until the plan is approved; approval moves it to `todo` with `next_action` set.
-2. Pick the vault per `work-item`'s rules, and never cross them: Datadog and work projects go in the work vault (`~/Documents/Obsidian Vault`, which syncs to a Datadog remote); personal projects in the personal vault. Company code must not land in the personal vault — it syncs to a personal GitHub repo.
-3. Read the item in full, plus its `parent` and project hub if set. Reuse and update any plan already present rather than starting over.
+1. Search `Tasks/Active/` and `Tasks/Completed/` for an existing item on this work, via `work-item`'s "Finding the vault" — its rules also decide which vault this work belongs to, and a misfiled match (e.g. a Datadog item in the personal vault) is flagged to Sean, not used. A plan always belongs to a work item; if none exists, create one with the `work-item` skill first, with a "Done when" line.
+2. Read the item in full, plus its `parent` and project hub if set. Reuse and update any plan already present rather than starting over.
 
 ## 2. Investigate
 
@@ -31,7 +30,7 @@ Add or rewrite the `## Plan` section with:
 - What is deliberately out of scope.
 - Open questions, if any remain.
 
-Plans may quote small snippets, but never paste secrets, credentials, tokens or large chunks of proprietary source into a note — reference files, symbols and commits instead. Vault notes sync to remotes; treat everything written in one as leaving the machine.
+Everything written into the note follows `work-item`'s secrecy rule — no secrets, credentials, tokens or large chunks of proprietary source; reference files, symbols and commits instead.
 
 Break a phase out as a sub-item (with `work-item`) only when it has its own "Done when" and owner; otherwise it stays a phase in the plan. Keep the plan scoped: prefer the smallest change that meets "Done when", per the minimal-change rule in the global instructions.
 
@@ -43,5 +42,5 @@ Do not write any code before Sean approves the plan. Present a short summary —
 
 ## 5. Hand off
 
-1. Set the item's `status` to `todo` (from `backlog`, if it was), set `next_action` to the first concrete step of phase 1, set `last_updated`, and add a dated Current state bullet: "Plan approved" (or the revision outcome).
+1. Set `next_action` to the first concrete step of phase 1, set `last_updated`, and add a dated Current state bullet: "Plan approved" (or the revision outcome). Set `status` to `todo` only when it was `backlog`; when re-planning an item that is `in-progress`, `in-review` or `blocked`, leave the status alone — dropping it to `todo` would pull it out of the In progress or Blocked views.
 2. From here `implement-work-item` drives execution: it works the phases, writes results back to the note, and finishes with a `## Manual review` checklist for Sean.
