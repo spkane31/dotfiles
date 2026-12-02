@@ -44,7 +44,7 @@ repository paths; do not copy a whole local tool directory wholesale.
 | Codex | `~/.codex/config.toml` | `dot_codex/private_config.toml` | Managed as private because Codex writes it with mode `0600`. Remove machine-specific project paths, app paths, and generated plugin/marketplace sections before committing if portability is desired. |
 | Codex | `~/.codex/rules/default.rules` | `dot_codex/rules/default.rules` | Remove rules containing personal absolute paths before committing. |
 | Codex | `~/.codex/AGENTS.md` | `dot_codex/AGENTS.md` | Optional global instructions, if you use one. |
-| Codex | `~/.codex/skills/` | `dot_codex/skills/` | Your custom skills only; do not copy `.system/`. To share a Claude skill with Codex, add `dot_codex/skills/symlink_<name>` containing `../../.claude/skills/<name>` (e.g. `work-item`, `implement-work-item`). Pi needs nothing extra, since `dot_pi/agent/settings.json` lists `~/.claude/skills`; a skill there is available in Pi as `/skill:<name>`. Adding a Pi-side link as well would load it twice and produce a name-collision warning. |
+| Codex | `~/.codex/skills/` | `dot_codex/skills/` | Your custom skills only; do not copy `.system/`. To share a Claude skill with Codex, add `dot_codex/skills/symlink_<name>` containing `../../.claude/skills/<name>` (e.g. `work-item`, `plan-work-item`, `implement-work-item` — all three are linked, since the plan/work-item skills are one workflow). Pi needs nothing extra, since `dot_pi/agent/settings.json` lists `~/.claude/skills`; a skill there is available in Pi as `/skill:<name>`. Adding a Pi-side link as well would load it twice and produce a name-collision warning. |
 
 Do **not** add authentication, history, caches, session state, databases, logs,
 or installed/bundled plugin files. In particular, exclude
@@ -58,9 +58,10 @@ The `work-item`, `plan-work-item` and `implement-work-item` skills make the
 vault the single store for task tracking, implementation plans, decisions and
 post-implementation review checklists — all inside work-item notes under the
 vault's `Tasks/` folder. Global instructions (`dot_claude/CLAUDE.md`) point
-planning and review there too; there are no repo-local plan directories. The
-vault notes themselves are never managed by this repo (see the Obsidian
-section below).
+planning, review and instruction feedback there too; the repo-local plan
+directories from the old workflow (`.local/aitasks`, `.local/hitl-review`,
+`.local/aifeedback`) are legacy and unused. The vault notes themselves are
+never managed by this repo (see the Obsidian section below).
 
 The rest of each tool directory remains local, so runtime state such as
 sessions, history, caches, logs, and databases is not written into this

@@ -11,10 +11,10 @@
 ## Obsidian Vault
 - My Obsidian vault lives at `~/Documents/Obsidian Vault/`.
 - Whenever I refer to "the vault", "my vault", "obsidian", or "obsidian vault", I mean that directory.
-- Never edit or delete existing notes without explicit instruction. Reading and searching them is always fine.
+- Never edit or delete existing notes without explicit instruction. Reading and searching them is always fine. One carve-out: work-item notes under `Tasks/` and the agent instruction feedback note are maintained by the `work-item`, `plan-work-item` and `implement-work-item` skills — creating, updating and moving them is their intended job, not a violation of this rule.
 
 ## Give feedback
-- If you find any of my instructions too verbose/not clear enough/have gaps/mislead you, dump your feedback in the vault note `06_Metadata/Claude/State/Agent instruction feedback.md` (in the current vault; create it if missing) and let me know. Give clear examples so that I can improve
+- If you find any of my instructions too verbose/not clear enough/have gaps/mislead you, dump your feedback in the work vault note `~/Documents/Obsidian Vault/06_Metadata/Claude/State/Agent instruction feedback.md` (create the note if missing; the folder exists) and let me know. Give clear examples so that I can improve
 
 ## When Asked To Plan
 - Use the `plan-work-item` skill. Plans live in the Obsidian vault, in a `## Plan` section of a work-item note under `Tasks/` — never in a repo-local directory (`.local/aitasks` and friends are legacy; do not add to them)
@@ -43,7 +43,7 @@ For proto/generated files, always use the project's Make targets (e.g., `make pr
 
 ## Workflow
 
-When asked to implement a plan, start implementing immediately. Do not spend time re-exploring or re-planning unless explicitly asked. Bias toward action over analysis.
+When asked to implement a plan, start implementing immediately. Do not spend time re-exploring or re-planning unless explicitly asked. Bias toward action over analysis. The read-first steps in the work-item skills (item, parent, blockers, live PR state) are setup for implementation, not re-planning — do them, then act.
 
 ## After Plan Completion
 

@@ -1,0 +1,5 @@
+# Skills moved to dot_claude/skills-attic: remove the deployed copies on
+# machines that applied the pre-attic layout (see skills-attic/README.md).
+.claude/skills/to-prd
+.claude/skills/to-issues
+.claude/skills/zoom-out
