@@ -127,6 +127,9 @@ alias t="temporal"
 alias opendiff='{ git diff HEAD --name-only; git ls-files --others --exclude-standard; } | grep -v '\.pb\.go$' | sort -u | xargs code '
 [[ -r ~/.cloud-tools/ct_setup_shell.sh ]] && source ~/.cloud-tools/ct_setup_shell.sh
 
+export VISUAL="code --wait"
+export EDITOR="code --wait"
+
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
@@ -485,3 +488,6 @@ case ":${PATH}:" in
         ;;
 esac
 export PATH="$HOME/.local/bin:$PATH"
+{{- if not .work }}
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+{{- end }}

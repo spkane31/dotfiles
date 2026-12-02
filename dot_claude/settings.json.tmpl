@@ -54,6 +54,9 @@
             "Bash(make lint-code:*)",
             "Bash(make protoc:*)",
             "Bash(make proto:*)",
+{{- if not .work }}
+            "Bash(npx expo start:*)",
+{{- end }}
             "Bash(rustc --version)",
             "Bash(sed:*)",
             "Bash(tail:*)",
@@ -72,10 +75,12 @@
         ],
         "deny": [
             "Read(./.env)"
-        ],
+        ]
+{{- if .work }},
         "defaultMode": "auto"
+{{- end }}
     },
-    "model": "sonnet",
+    "model": "{{ if .work }}sonnet{{ else }}opus{{ end }}",
     "enabledMcpjsonServers": [
         "postgres",
         "filesystem"
@@ -110,6 +115,9 @@
         "andrej-karpathy-skills@karpathy-skills": true,
         "slack@claude-plugins-official": true,
         "gopls-lsp@claude-plugins-official": true
+{{- if not .work }},
+        "swift-lsp@claude-plugins-official": true
+{{- end }}
     },
     "extraKnownMarketplaces": {
         "learning-opportunities": {
@@ -137,8 +145,25 @@
         "claude-sonnet-5": {
             "effortLevel": "high"
         }
+{{- if not .work }},
+        "claude-opus-5-5": {
+            "effortLevel": "medium",
+            "autoCompactWindow": "auto"
+        },
+        "claude-fable-5-2": {
+            "effortLevel": "xhigh",
+            "autoCompactWindow": "auto"
+        }
+{{- end }}
     },
     "tui": "fullscreen",
+{{- if not .work }}
+    "voice": {
+        "enabled": true,
+        "mode": "hold"
+    },
+    "voiceEnabled": true,
+{{- end }}
     "skipWorkflowUsageWarning": true,
     "theme": "dark",
     "agentPushNotifEnabled": true
