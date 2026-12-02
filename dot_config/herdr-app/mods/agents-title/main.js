@@ -352,9 +352,8 @@ export default class Agents extends View {
       // Under a space header the space goes without saying; an automatic tab number says nothing.
       // Without a space header above (priority, pinned) the row names its space.
       const full = byPriority || isPinned;
-      // Full rows (priority, pinned) lead with the tab's title, the space (its folder) dim after it.
+      // Full rows (priority, pinned) show the tab's title only (no space/folder suffix).
       const fullTitle = detail.get(a.address) ?? a.program?.name ?? a.space_name ?? label(a);
-      const fullMore = a.space_name && a.space_name !== fullTitle ? a.space_name : null;
       // Under a tab-title header the row names its agent; an automatic tab number says nothing.
       const name = full ? fullTitle : a.program?.name || label(a);
       return h_flex()
@@ -380,9 +379,7 @@ export default class Agents extends View {
             this.folded.has(a.address) ? this.folded.delete(a.address) : this.folded.add(a.address);
             cx.notify();
           })).child(pic)))
-        .child(h_flex().flex_1().min_w(0).gap(5).items_center()
-          .child(div().min_w(0).max_w(full && fullMore ? 120 : 200).truncate().text_color(idle ? t.muted : t.foreground).child(name))
-          .when(full && Boolean(fullMore), el => el.child(div().flex_1().min_w(0).truncate().text_color(t.dim).child(`\u00b7 ${fullMore}`))))
+        .child(div().flex_1().min_w(0).truncate().text_color(idle ? t.muted : t.foreground).child(name))
         .when(Boolean(machine), el => el.child(div().text_size(10).text_color(t.dim).child(machine)))
         .when(subs.length > 0, el => el.child(fold(a, subs)))
         .when(this.hovered === a.address, el => el.child(pin))

@@ -1,10 +1,11 @@
 # Notes on this machine's Herdr app setup
 
 - The **Agents sidebar** is a custom mod: `mods/agents-title` (a clone of the
-  shipped `agents` mod). It groups agents by their **tab's title** and shows the
-  space's folder dimmed after it, instead of grouping by the space's folder
-  (directory). Rows under a header name the agent's program. Managed via
-  chezmoi from the dotfiles repo — edits here survive `chezmoi apply`.
+  shipped `agents` mod). It groups agents by their **tab's title** and shows
+  only the name (without the `· <directory>` space suffix), instead of grouping
+  by the space's folder (directory). Rows under a header name the agent's
+  program. Managed via chezmoi from the dotfiles repo — edits here survive
+  `chezmoi apply`.
 - The layout `agents-title` (a clone of the shipped `main`) references that mod.
   One-time setup on a new machine: `herdr-app do layout.switch --name agents-title`.
 - Shipped mods/layouts are rewritten by Herdr on updates; this clone is mine and
