@@ -12,6 +12,9 @@ README.md
 !.pi/agent/AGENTS.md
 .pi/context-mode/**
 
+# Disabled skills: kept in the repo only, never deployed to ~/.claude.
+.claude/skills-attic
+
 # Obsidian: manage the main vault's .obsidian config (never the notes).
 # workspace.json is runtime UI state; plugin code (main.js/styles.css) is
 # downloaded by the install script, so only manifest.json + data.json are

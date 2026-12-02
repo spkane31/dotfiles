@@ -11,7 +11,7 @@ A work-item note is the shared memory for a piece of work: what it is, what done
 
 1. Find the note: a path Sean gave, or search the vaults listed under "Finding the vault" in `work-item` by name or issue key. If several match, ask which.
 2. Read the vault root's `AGENTS.md` or `CLAUDE.md` for vault-specific rules.
-3. Read the note in full, then its `parent`, its `project` hub, its open sub-items, and every `blocked_by` target. Read linked sources only as far as the next step needs.
+3. Read the note in full — including its `## Plan` section if it has one — then its `parent`, its `project` hub, its open sub-items, and every `blocked_by` target. Read linked sources only as far as the next step needs.
 4. Stop and report instead of starting when any of these hold:
    - a `blocked_by` item is not `done`, or `status` is `blocked` and the reason still holds;
    - `status` is `done` or `dropped`;
@@ -27,7 +27,7 @@ Run `date`. If `status` is `todo` or `backlog`, set it to `in-progress`. Add a d
 
 ## 4. Do the work
 
-Do `next_action`, then keep going toward "Done when" as far as Sean asked. Follow the user's and repo's rules for branches, commits, pushes and PRs: commit, push or open a PR only when those rules or Sean allow it.
+Do `next_action`, then keep going toward "Done when" as far as Sean asked. When the note has a `## Plan` section (written by `plan-work-item`), work its phases in order and update the plan as reality diverges, recording what changed and why under Design and decisions rather than rewriting the plan silently. Follow the user's and repo's rules for branches, commits, pushes and PRs: commit, push or open a PR only when those rules or Sean allow it.
 
 Write back at each checkpoint, not only at the end:
 
@@ -42,9 +42,10 @@ When you stop, for any reason, leave the note so the next agent needs nothing fr
 
 1. Add a dated Current state bullet: what changed, what was verified and how (tests run, CI state, PR state), and what is still unverified.
 2. Set `status`: `in-review` when the work waits on someone else (PR review, App Store review), `done` only when "Done when" is met (a merged PR is not a shipped release), otherwise leave it `in-progress`.
-3. Set `next_action` to the single next concrete step, or clear it when done. Set `last_updated`.
-4. If done or dropped, move the note to `Tasks/Completed/` as `work-item` describes.
-5. Tell Sean, in a few sentences, what changed, what's verified, and the next action, with links to the note and any PRs.
+3. When the work itself is done, write the `## Manual review` section: a checklist of the code, tests and architecture decisions Sean should review by hand (per the global "After Plan Completion" rule). No code, no plan to review — leave the section out.
+4. Set `next_action` to the single next concrete step, or clear it when done. Set `last_updated`.
+5. If done or dropped, move the note to `Tasks/Completed/` as `work-item` describes.
+6. Tell Sean, in a few sentences, what changed, what's verified, and the next action, with links to the note and any PRs.
 
 ## Rules
 

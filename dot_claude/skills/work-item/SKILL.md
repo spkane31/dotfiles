@@ -64,7 +64,7 @@ Quote every wikilink in YAML (`"[[Note]]"`). Template placeholders must stay quo
 
 ## Body
 
-The template's sections, in order: a `> [!abstract] Done when` callout with one line, `## Sub-items` (the embed below), `## Current state` (dated bullets, newest first), `## Design and decisions`, `## Log`. Write for a person reading it: lead with the current state, use plain prose, and link to evidence (PRs, meeting notes, captures) instead of pasting it. No checkbox lists, no copied chat transcripts, no notes about how the note was made.
+The template's sections, in order: a `> [!abstract] Done when` callout with one line, `## Sub-items` (the embed below), `## Plan` (only while the work is being planned or implemented — the implementation plan written by the `plan-work-item` skill), `## Current state` (dated bullets, newest first), `## Design and decisions`, `## Manual review` (only after implementation — a checklist of code, tests and architecture decisions for Sean to review by hand, written at handoff), `## Log`. Write for a person reading it: lead with the current state, use plain prose, and link to evidence (PRs, meeting notes, captures) instead of pasting it. No checkbox lists, no copied chat transcripts, no notes about how the note was made — the one exception is the `## Manual review` checklist, which is checkboxes by design.
 
 ## Sub-items
 
