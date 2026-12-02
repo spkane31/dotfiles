@@ -7,8 +7,10 @@ README.md
 # else in ~/.pi (auth, sessions, caches, installed packages, extensions) stays
 # local. mcp.json is legacy (merged into mcp-adapter.json) and ignored.
 .pi/agent/*
+{{- if .work }}
 !.pi/agent/settings.json
 !.pi/agent/mcp-adapter.json
+{{- end }}
 !.pi/agent/AGENTS.md
 .pi/context-mode/**
 
@@ -19,6 +21,7 @@ README.md
 # ships in this repo. New snippets, themes, and plugin settings are
 # addable with plain `chezmoi add`.
 Documents/*
+{{- if .work }}
 !Documents/Obsidian Vault
 Documents/Obsidian Vault/*
 !Documents/Obsidian Vault/.obsidian
@@ -27,3 +30,12 @@ Documents/Obsidian Vault/.obsidian/plugins/*/main.js
 Documents/Obsidian Vault/.obsidian/plugins/*/styles.css
 Documents/Obsidian Vault/.obsidian/plugins/*/obsidian_askpass.sh
 !Documents/Obsidian Vault/.obsidian/plugins/last-modified-tracking/main.js
+{{- end }}
+
+# Work-only config. Exclusions (!) always win over ignores, so the Pi and
+# Obsidian exceptions above are gated on .work too.
+{{- if not .work }}
+.codex/config.toml
+.config/dd-source
+.chezmoiscripts/install-obsidian-plugins.sh
+{{- end }}

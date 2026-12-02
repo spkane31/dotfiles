@@ -38,10 +38,10 @@ repository paths; do not copy a whole local tool directory wholesale.
 
 | Tool | Local source | Repository path | Notes |
 | --- | --- | --- | --- |
-| Claude | `~/.claude/settings.json` | `dot_claude/settings.json` | Already managed. Review permissions and plugin settings before committing. |
+| Claude | `~/.claude/settings.json` | `dot_claude/settings.json.tmpl` | Template with `.work` differences. `chezmoi re-add` skips templates, so edit this one by hand. Review permissions and plugin settings before committing. |
 | Claude | `~/.claude/CLAUDE.md` | `dot_claude/CLAUDE.md` | Global instructions. |
 | Claude | `~/.claude/skills/` | `dot_claude/skills/` | Your custom skills only. |
-| Codex | `~/.codex/config.toml` | `dot_codex/private_config.toml` | Managed as private because Codex writes it with mode `0600`. Remove machine-specific project paths, app paths, and generated plugin/marketplace sections before committing if portability is desired. |
+| Codex | `~/.codex/config.toml` | `dot_codex/private_config.toml` | Work machine only (ignored elsewhere). Managed as private because Codex writes it with mode `0600`. Remove machine-specific project paths, app paths, and generated plugin/marketplace sections before committing if portability is desired. |
 | Codex | `~/.codex/rules/default.rules` | `dot_codex/rules/default.rules` | Remove rules containing personal absolute paths before committing. |
 | Codex | `~/.codex/AGENTS.md` | `dot_codex/AGENTS.md` | Optional global instructions, if you use one. |
 | Codex | `~/.codex/skills/` | `dot_codex/skills/` | Your custom skills only; do not copy `.system/`. To share a Claude skill with Codex, add `dot_codex/skills/symlink_<name>` containing `../../.claude/skills/<name>` (e.g. `work-item`, `implement-work-item`). Pi needs nothing extra, since `dot_pi/agent/settings.json` lists `~/.claude/skills`; a skill there is available in Pi as `/skill:<name>`. Adding a Pi-side link as well would load it twice and produce a name-collision warning. |
@@ -65,7 +65,8 @@ the source before they're lost to the next `chezmoi apply`.
 
 ## Pi agent
 
-chezmoi manages only the portable config under `~/.pi/agent`:
+chezmoi manages only the portable config under `~/.pi/agent` (`settings.json`
+and `mcp-adapter.json` on the work machine only):
 
 | Local source | Repository path | Notes |
 | --- | --- | --- |
@@ -86,7 +87,7 @@ them in before the next `chezmoi apply` overwrites them.
 
 ## Obsidian
 
-chezmoi manages the config of the main vault,
+On the work machine only, chezmoi manages the config of the main vault,
 `~/Documents/Obsidian Vault/.obsidian` — never the notes themselves:
 
 | What | Managed? | Notes |
