@@ -57,7 +57,7 @@ Before writing, read the vault root's `AGENTS.md` or `CLAUDE.md` (and anything i
 | `next_action` | text | The single next concrete step, written so another agent could pick it up |
 | `due` | date | Due-by date, `YYYY-MM-DD`. Leave empty unless someone set a date |
 | `created` | date | Date the note was created |
-| `last_updated` | date | Date the item's state was last checked or changed. Not the file's edit time |
+| `last_modified` | datetime | Set automatically by the last-modified-tracking plugin. Never write it by hand |
 | `tags` | list | Lowercase hyphenated topic tags |
 
 Quote every wikilink in YAML (`"[[Note]]"`). Template placeholders must stay quoted (`"{{date:YYYY-MM-DD}}"`), otherwise YAML reads the braces as a map.
@@ -102,11 +102,11 @@ A work item can have any number of sub-items, and a sub-item is an ordinary work
 1. Read the note in full.
 2. Check the live state when a tool can (GitHub PR and issue state via `gh`, issue tracker status). Say in the bullet which source you checked.
 3. Add a new dated bullet at the top of Current state. Do not rewrite older bullets. They are the history.
-4. Update `status`, `next_action`, `prs`, `issues`, `slack` and `last_updated` to match.
+4. Update `status`, `next_action`, `prs`, `issues` and `slack` to match.
 
 ## Completing or dropping a work item
 
-1. Set `status` to `done` or `dropped`, clear `next_action`, set `last_updated`, and add a dated bullet saying what finished it (or why it was dropped).
+1. Set `status` to `done` or `dropped`, clear `next_action`, and add a dated bullet saying what finished it (or why it was dropped).
 2. Move the file from `Tasks/Active/<project>/` to `Tasks/Completed/<project>/`, creating the folder if needed. A finished sub-item moves to `Tasks/Completed/<project>/<parent name>/`, and a finished parent takes its sub-item folder with it. Keep file names so wikilinks keep resolving.
 3. Reopening is the reverse: set the new status and move it back to `Tasks/Active/<project>/`.
 

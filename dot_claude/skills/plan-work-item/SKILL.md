@@ -42,5 +42,5 @@ Do not write any code before Sean approves the plan. Present a short summary —
 
 ## 5. Hand off
 
-1. Set `next_action` to the first concrete step of phase 1, set `last_updated`, and add a dated Current state bullet: "Plan approved" (or the revision outcome). Set `status` to `todo` only when it was `backlog`; when re-planning an item that is `in-progress`, `in-review` or `blocked`, leave the status alone — dropping it to `todo` would pull it out of the In progress or Blocked views.
+1. Set `next_action` to the first concrete step of phase 1 and add a dated Current state bullet: "Plan approved" (or the revision outcome). Set `status` to `todo` only when it was `backlog`; when re-planning an item that is `in-progress`, `in-review` or `blocked`, leave the status alone — dropping it to `todo` would pull it out of the In progress or Blocked views.
 2. From here `implement-work-item` drives execution: it works the phases, writes results back to the note, and finishes with a `## Manual review` checklist for Sean.
