@@ -293,7 +293,10 @@ export default class Agents extends View {
       return [a.address, tab ? title(many ? { ...tab, named: false } : tab, many ? a : leads.get(a.tab)) : (a.title || a.program?.name || "")];
     }));
     const label = (a) => labels.get(a.address);
-    const detail = new Map(list.map(a => [a.address, /^\d+$/.test(label(a)) ? null : label(a)]));
+    const detail = new Map(list.map(a => {
+      const tab = tabs.get(a.tab);
+      return [a.address, !tab?.named && /^\d+$/.test(label(a)) ? null : label(a)];
+    }));
     const seen = {};
     for (const a of list) { const k = `${a.space_name}\u0000${detail.get(a.address) ?? ""}`; seen[k] = (seen[k] ?? 0) + 1; }
     for (const a of list) {
@@ -305,7 +308,7 @@ export default class Agents extends View {
     for (const [id, tab] of tabs) {
       if (!tabCounts.has(id)) continue;
       let t = title(tab, leads.get(id));
-      if (/^\d+$/.test(t)) t = leads.get(id)?.program?.name || t;
+      if (!tab.named && /^\d+$/.test(t)) t = leads.get(id)?.program?.name || t;
       tabTitles.set(id, t);
     }
 
