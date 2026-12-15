@@ -177,3 +177,10 @@ trusted_hash = "sha256:0bf474d4ce5128576f6b9c38cdcf91feb4004989ad9cdf2b74f009dbf
 [hooks.state."trajectory@trajectory:hooks.json:session_end:0:0"]
 enabled = true
 trusted_hash = "sha256:6f61fb05990a333959ee589658521842d8c21d511f7d24292d8b9b1a5e296888"
+
+[marketplaces.datadog-claude-plugins]
+source_type = "git"
+source = "https://github.com/ddoghq/claude-marketplace.git"
+
+[plugins."dd@datadog-claude-plugins"]
+enabled = true

@@ -114,10 +114,9 @@
         "orient@learning-opportunities": true,
         "andrej-karpathy-skills@karpathy-skills": true,
         "slack@claude-plugins-official": true,
-        "gopls-lsp@claude-plugins-official": true
-{{- if not .work }},
-        "swift-lsp@claude-plugins-official": true
-{{- end }}
+        "gopls-lsp@claude-plugins-official": true{{- if .work }},
+        "dd@datadog-claude-plugins": true{{- else }},
+        "swift-lsp@claude-plugins-official": true{{- end }}
     },
     "extraKnownMarketplaces": {
         "learning-opportunities": {
@@ -131,13 +130,13 @@
                 "source": "github",
                 "repo": "forrestchang/andrej-karpathy-skills"
             }
-        },
+        }{{- if .work }},
         "datadog-claude-plugins": {
             "source": {
                 "source": "github",
-                "repo": "DataDog/claude-marketplace"
+                "repo": "ddoghq/claude-marketplace"
             }
-        }
+        }{{- end }}
     },
     "outputStyle": "No Slop",
     "effortLevel": "xhigh",

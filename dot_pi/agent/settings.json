@@ -11,6 +11,7 @@
     "npm:pi-powerline-footer",
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:@datadog/pi-plugin",
+    "/Users/sean.kane/dd/datadog-pi-packages/packages/claude-marketplace",
     "/Users/sean.kane/dd/datadog-pi-packages/packages/refresh-models",
     "/Users/sean.kane/dd/datadog-pi-packages/packages/research-web",
     "git:https://github.com/hasit/pi-community-themes"
