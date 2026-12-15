@@ -16,7 +16,7 @@ Runs in Claude Code, Codex and Pi (in Pi, `/skill:plan-work-item`). Use only pla
 
 ## 2. Investigate
 
-Plan from evidence, not from the conversation alone. Read the target repo's `AGENTS.md`, `CLAUDE.md` or contributing docs; check the live state of linked PRs and issues (`gh pr view`, `gh issue view`); read enough of the relevant code to name real files and modules in the plan. If the plan depends on a decision that has not been made, stop and ask Sean — do not guess.
+Plan from evidence, not from the conversation alone. Read the target repo's `AGENTS.md`, `CLAUDE.md` or contributing docs; check the live state of linked PRs and issues (`gh pr view`, `gh issue view`); read enough of the relevant code to name real files and modules in the plan. Keep investigation read-only on the main checkout — leave it on `main` and clean (implementation will happen in a git worktree). If the plan depends on a decision that has not been made, stop and ask Sean — do not guess.
 
 ## 3. Write the plan
 
@@ -42,5 +42,5 @@ Do not write any code before Sean approves the plan. Present a short summary —
 
 ## 5. Hand off
 
-1. Set `next_action` to the first concrete step of phase 1 and add a dated Current state bullet: "Plan approved" (or the revision outcome). Set `status` to `todo` only when it was `backlog`; when re-planning an item that is `in-progress`, `in-review` or `blocked`, leave the status alone — dropping it to `todo` would pull it out of the In progress or Blocked views.
-2. From here `implement-work-item` drives execution: it works the phases, writes results back to the note, and finishes with a `## Manual review` checklist for Sean.
+1. Set `next_action` to the first concrete step of phase 1 and add a dated Current state bullet: "Plan approved" (or the revision outcome). Set `status` to `todo` only when it was `backlog`; when re-planning an item that is `in-progress`, `in-review`, `in-rollout` or `blocked`, leave the status alone — dropping it to `todo` would pull it out of the In progress or Blocked views.
+2. From here `implement-work-item` drives execution: it creates or reuses a dedicated git worktree (keeping the main checkout on `main`), works the phases, writes results back to the note, and finishes with a `## Manual review` checklist for Sean.

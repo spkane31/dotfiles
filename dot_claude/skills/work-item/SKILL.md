@@ -26,7 +26,7 @@ Before writing, read the vault root's `AGENTS.md` or `CLAUDE.md` (and anything i
 
 | What | Path |
 | -- | -- |
-| Open work items (`todo`, `in-progress`, `in-review`, `blocked`, `backlog`) | `Tasks/Active/<project>/` |
+| Open work items (`todo`, `in-progress`, `in-review`, `in-rollout`, `blocked`, `backlog`) | `Tasks/Active/<project>/` |
 | Project hub (`type: project`) or ongoing area (`type: area`) | `Tasks/Active/<project>/<project> (project).md` or `<area> (area).md`. Holds cross-item status and context, and embeds `![[Tasks/Views/All.base#In this project]]` under `## Work items` |
 | Finished work items (`done`, `dropped`) | `Tasks/Completed/<project>/` |
 | One base per view | `Tasks/Views/` (Open, In progress, Blocked, Backlog, Sub-items, Completed, All `.base`). Each file repeats the same top-level `filters`, `formulas` and `properties`; change all seven together |
@@ -42,7 +42,7 @@ Before writing, read the vault root's `AGENTS.md` or `CLAUDE.md` (and anything i
 | -- | -- | -- |
 | `type` | text | Always `work-item` |
 | `title` | text | Same as the file name |
-| `status` | text | One of `backlog`, `todo`, `in-progress`, `in-review`, `blocked`, `done`, `dropped` |
+| `status` | text | One of `backlog`, `todo`, `in-progress`, `in-review`, `in-rollout`, `blocked`, `done`, `dropped` |
 | `parent` | link | The larger work item this is part of, e.g. `"[[Scoopd App Store release]]"`. Empty for top-level items |
 | `project` | link | The hub note in the item's folder, e.g. `"[[Scoopd (project)]]"`. When the folder has no hub, link the closest system, team or project note |
 | `owner` | text or link | Who is doing it. `Sean Kane` unless the item was handed to someone else |
@@ -50,7 +50,7 @@ Before writing, read the vault root's `AGENTS.md` or `CLAUDE.md` (and anything i
 | `touches` | list | Systems, services, repos or environments it changes or depends on |
 | `issues` | list of URLs | Issue tracker links (GitHub, Linear, Jira) |
 | `prs` | list of URLs | Pull/merge request links |
-| `artifacts` | list | Outputs other than PRs: repos, docs, dashboards, builds, notes |
+| `artifacts` | list | Outputs other than PRs: repos, worktrees (path + branch), docs, dashboards, builds, notes |
 | `slack` | list | Related Slack conversations. When the vault keeps saved captures, link the capture note rather than the permalink, because Slack messages expire |
 | `sources` | list | Where the work came from: meeting notes, conversations, docs |
 | `blocked_by` | list of links | Other work-item notes that must reach `done` first |
@@ -72,7 +72,7 @@ Never paste secrets, credentials, tokens or large chunks of proprietary source i
 
 A work item can have any number of sub-items, and a sub-item is an ordinary work item with `parent` set. Only the child holds the link, so never keep a list of children on the parent. Pick whatever unit has its own owner and its own "Done when" (a PR, a team review, a release step).
 
-- The top-level views (Open, In progress, Blocked, Backlog) show only items without a `parent`. In progress covers both `in-progress` and `in-review`, grouped by status. Their Sub-tasks column counts children as "done/total", where done means `done` or `dropped`.
+- The top-level views (Open, In progress, Blocked, Backlog) show only items without a `parent`. In progress covers `in-progress`, `in-review` and `in-rollout`, grouped by status. Their Sub-tasks column counts children as "done/total", where done means `done` or `dropped`.
 - The Sub-items view lists every sub-item grouped by parent. Every parent note embeds `![[Tasks/Views/Sub-items.base#Sub-items of this note]]` under a `## Sub-items` heading, which shows only its own children.
 - Sub-items can have sub-items of their own, and the same rules apply one level down.
 - A parent's status is set by hand. When its last sub-item finishes, check its "Done when" before marking it done.
@@ -81,6 +81,7 @@ A work item can have any number of sub-items, and a sub-item is an ordinary work
 
 - `backlog` means the work needs doing but has no time pressure (deferred, low priority, a proposal waiting for someone to pick it up). Open leaves it out; the Backlog view lists it. Move it to `todo` once it's scheduled or someone sets a date.
 - `in-review` means the work is done on Sean's side and waits on someone else's review or approval (open PRs, owner sign-off, App Store review).
+- `in-rollout` means the change is merged and deploying or paused for a freeze/window, and only needs rollout monitoring and post-deploy verification rather than active coding. It appears in the `In progress` view grouped under its own status.
 - `blocked` means something outside the vault stops progress (a tool, a freeze, a decision). Record the reason under Current state. Blocks by another work item go in `blocked_by` instead, and the Blocked view picks those up while the blocker isn't `done`, whatever this item's own status is.
 - Use `done` only when the "Done when" line is met. A merged PR does not by itself mean a release, rollout or apply succeeded.
 - Never delete a work item. Use `dropped` and say why.
@@ -108,7 +109,8 @@ A work item can have any number of sub-items, and a sub-item is an ordinary work
 
 1. Set `status` to `done` or `dropped`, clear `next_action`, and add a dated bullet saying what finished it (or why it was dropped).
 2. Move the file from `Tasks/Active/<project>/` to `Tasks/Completed/<project>/`, creating the folder if needed. A finished sub-item moves to `Tasks/Completed/<project>/<parent name>/`, and a finished parent takes its sub-item folder with it. Keep file names so wikilinks keep resolving.
-3. Reopening is the reverse: set the new status and move it back to `Tasks/Active/<project>/`.
+3. If the item used a dedicated git worktree and it is clean and no longer needed, remove it (`git worktree remove <path>`). Confirm with Sean first if it has uncommitted changes.
+4. Reopening is the reverse: set the new status and move it back to `Tasks/Active/<project>/`.
 
 ## Answering questions about work
 
