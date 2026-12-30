@@ -1,0 +1,12 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $config := fromJson (.chezmoi.stdin | trim | default "{}") -}}
+{{- $config
+  | setValueAtPath "mcpServers.trajectory.args" (list "mcp")
+  | setValueAtPath "mcpServers.trajectory.command" (joinPath .chezmoi.homeDir ".pi/agent/extensions/trajectory/bin/trajectory")
+  | setValueAtPath "mcpServers.trajectory.lifecycle" "lazy"
+  | setValueAtPath "mcpServers.mcp.url" "https://mcp.datadoghq.com/v1/mcp?toolsets=core,software-delivery"
+  | setValueAtPath "mcpServers.lucid.url" "https://mcp.lucid.app/mcp"
+  | setValueAtPath "mcpServers.lucid.directTools" false
+  | setValueAtPath "mcpServers.lucid.lifecycle" "lazy"
+  | setValueAtPath "mcpServers.lucid.exposeResources" false
+  | toPrettyJson }}
