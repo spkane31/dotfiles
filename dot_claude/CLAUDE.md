@@ -9,11 +9,17 @@
 - Do not use `file://` URIs when the runtime prohibits them. A local IDE preference for `file://` links yields to higher-priority runtime instructions.
 
 ## Write for Human Readers
+Scope router across style rules:
+- **Chat replies:** follow `## Output style` below (ADHD format).
+- **Generated docs, research reports, architecture notes:** follow this section (and the `research-assistant` skill for research).
+- **Meeting notes and working prose:** follow `output-styles/custom.md` (No Slop).
+
 When generating Markdown docs, research notes, or architecture references (unless told it is for agents only):
-- **Lead with the answer, write scannably:** Use plain prose, direct sentences, and at most one short parenthetical per sentence. Keep table cells to 1–2 short phrases; move longer explanations into bullets or subsections.
+- **Lead with the answer, write scannably:** Use plain prose, direct sentences, and at most one short parenthetical per sentence. Keep table cells to 1–2 short phrases (<=25 words); move longer explanations into bullets or subsections.
 - **Diagram architecture and flows:** Include a Mermaid diagram (`flowchart`, `sequenceDiagram`, or `graph`) right after the summary whenever describing architecture, data flow, ownership, or >2 hops between systems.
 - **Link repos and code directly:** Link every repository to its GitHub URL on first mention. Link referenced files, function definitions, rules, macros, and call sites directly to their GitHub line ranges (`[symbol](https://github.com/org/repo/blob/main/path#L10-L20)`). Link PRs (`[#123](url)`) instead of citing raw commit SHAs.
 - **Keep SHAs and agent bookkeeping out of the body:** Do not put 40-char git SHAs, `(Fact)`/`(Unknown)` labels, repo-checkout revision tables, or search-coverage logs in the main prose. If provenance is needed, put it in YAML frontmatter, a collapsed `<details>` block, or a bottom `## Provenance` section (or `06_Metadata/Claude/State/` in the vault).
+- **Lint generated docs before handoff:** Run `python3 ~/.agents/skills/research-assistant/scripts/doc_lint.py <file>` when writing a reference or research note and fix any reported issues.
 
 ## Obsidian Vault
 - My Obsidian vault lives at `~/Documents/Obsidian Vault/`.
