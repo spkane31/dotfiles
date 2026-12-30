@@ -1,5 +1,11 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- $config := fromJson (.chezmoi.stdin | trim | default "{}") -}}
+{{- /* Remove the legacy flag-only override, not configured OAuth clients. */ -}}
+{{- with (dig "mcpServers" "atlassian" "oauth" (dict) $config) -}}
+{{- if and (eq (len .) 1) (hasKey . "skipIssuerMetadataValidation") -}}
+{{- $_ := unset $config.mcpServers.atlassian "oauth" -}}
+{{- end -}}
+{{- end -}}
 {{- $config
   | setValueAtPath "mcpServers.trajectory.args" (list "mcp")
   | setValueAtPath "mcpServers.trajectory.command" (joinPath .chezmoi.homeDir ".pi/agent/extensions/trajectory/bin/trajectory")

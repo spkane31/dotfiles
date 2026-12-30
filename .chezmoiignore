@@ -1,4 +1,5 @@
 README.md
+tests
 .config/morning-brief
 .local/share/morning-brief
 .local/bin/__pycache__
