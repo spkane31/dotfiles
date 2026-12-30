@@ -8,6 +8,13 @@
 - Never use relative paths or omit line numbers when referring to specific code.
 - Do not use `file://` URIs when the runtime prohibits them. A local IDE preference for `file://` links yields to higher-priority runtime instructions.
 
+## Write for Human Readers
+When generating Markdown docs, research notes, or architecture references (unless told it is for agents only):
+- **Lead with the answer, write scannably:** Use plain prose, direct sentences, and at most one short parenthetical per sentence. Keep table cells to 1–2 short phrases; move longer explanations into bullets or subsections.
+- **Diagram architecture and flows:** Include a Mermaid diagram (`flowchart`, `sequenceDiagram`, or `graph`) right after the summary whenever describing architecture, data flow, ownership, or >2 hops between systems.
+- **Link repos and code directly:** Link every repository to its GitHub URL on first mention. Link referenced files, function definitions, rules, macros, and call sites directly to their GitHub line ranges (`[symbol](https://github.com/org/repo/blob/main/path#L10-L20)`). Link PRs (`[#123](url)`) instead of citing raw commit SHAs.
+- **Keep SHAs and agent bookkeeping out of the body:** Do not put 40-char git SHAs, `(Fact)`/`(Unknown)` labels, repo-checkout revision tables, or search-coverage logs in the main prose. If provenance is needed, put it in YAML frontmatter, a collapsed `<details>` block, or a bottom `## Provenance` section (or `06_Metadata/Claude/State/` in the vault).
+
 ## Obsidian Vault
 - My Obsidian vault lives at `~/Documents/Obsidian Vault/`.
 - Whenever I refer to "the vault", "my vault", "obsidian", or "obsidian vault", I mean that directory.
