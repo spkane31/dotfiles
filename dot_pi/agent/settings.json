@@ -1,7 +1,25 @@
 {
   "defaultThinkingLevel": "medium",
   "skills": [
-    "~/.claude/skills"
+    "~/.claude/skills",
+    "!~/.agents/skills/adversarial-review/**",
+    "!~/.agents/skills/babysit/**",
+    "!~/.agents/skills/create-pr/**",
+    "!~/.agents/skills/debug-failing-ci-test/**",
+    "!~/.agents/skills/deep-learning-workflow/**",
+    "!~/.agents/skills/find-skills/**",
+    "!~/.agents/skills/github-triage/**",
+    "!~/.agents/skills/grill-me/**",
+    "!~/.agents/skills/grill-with-docs/**",
+    "!~/.agents/skills/improve-codebase-architecture/**",
+    "!~/.agents/skills/rex/**",
+    "!~/.agents/skills/self-review-pr/**",
+    "!~/.agents/skills/socratic-method/**",
+    "!~/.agents/skills/tdd/**",
+    "!~/.agents/skills/write-a-skill/**",
+    "!~/Documents/Obsidian Vault/06_Metadata/Claude/Plugin/skills/daily-review/**",
+    "!~/Documents/Obsidian Vault/06_Metadata/Claude/Plugin/skills/morning-plan/**",
+    "!~/Documents/Obsidian Vault/06_Metadata/Claude/Plugin/skills/summarize-meeting/**"
   ],
   "packages": [
     "npm:context-mode",
